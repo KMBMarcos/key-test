@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --color-background: #0a0a0a;
+  --color-sidebar: #0d0d0d;
+  --color-panel: #111111;
+  --color-surface: #191919;
+
+  /* Monochrome */
+  --color-key: #242424;
+  --color-border: #383838;
+  --color-muted: #777777;
+  --color-secondary: #aaaaaa;
+  --color-text: #f2f2f2;
+
+  /* Accent */
+  --color-accent: #a855f7;
+  --color-accent-hover: #b96aff;
+  --color-accent-contrast: #ffffff;
+
+  /* Keyboard states */
+  --key-idle-bg: #242424;
+  --key-idle-border: #383838;
+  --key-idle-text: #aaaaaa;
+
+  --key-tested-bg: #383838;
+  --key-tested-border: #555555;
+  --key-tested-text: #f2f2f2;
+
+  --key-pressed-bg: #a855f7;
+  --key-pressed-border: #a855f7;
+  --key-pressed-text: #ffffff;
+
+  /* Effects */
+  --accent-glow: 0 0 10px rgba(168, 85, 247, 0.25);
+
+  /* Borders */
+  --border-default: 1px solid var(--color-border);
+  --border-subtle: 1px solid #242424;
+
+  /* Typography (DESIGN.md §3): sin descargas, fallbacks del sistema */
+  --font-heading:
+    'Space Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-body:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, Menlo, monospace;
+
+  /* Spacing scale, multiples of 4px (DESIGN.md §4) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius 2-4px (DESIGN.md §4) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
