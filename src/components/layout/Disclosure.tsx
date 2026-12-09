@@ -19,7 +19,7 @@ export default function Disclosure({ title, children }: DisclosureProps) {
           type="button"
           className="disclosure__toggle"
           aria-expanded={open}
-          aria-controls={panelId}
+          aria-controls={open ? panelId : undefined}
           onClick={(e) => {
             setOpen((o) => !o)
             e.currentTarget.blur()

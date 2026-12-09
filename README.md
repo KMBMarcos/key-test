@@ -61,3 +61,13 @@ Basadas en `PLAN.md` §7/§8 y `DESIGN.md` §13.
 - No duplicar estilos de estados de teclas; la matriz se renderiza desde configuraciones de layout.
 - No añadir librerías visuales grandes sin necesidad.
 - Las pruebas viven junto al código como `*.test.ts` y se ejecutan con Vitest en entorno `node`; la lógica de captura se prueba sobre el núcleo puro (`keyboard-session`) y el servicio con `EventTarget` falsos.
+
+## Publicación
+
+Estado: **aún no publicada**. El proyecto está preparado para GitHub Pages (sitio de proyecto bajo `/<repo>/`), pero no se ha desplegado.
+
+- Build: `npm run build` genera `dist/` con rutas relativas (`base: './'`), sin sourcemaps; funciona bajo cualquier nombre de repositorio o en la raíz.
+- Vista previa local: `npm run preview` (sirve `dist/` en `http://localhost:4173/`).
+- Workflow: `.github/workflows/pages.yml` se ejecuta en cada push a `main` (o manualmente con `workflow_dispatch`); corre typecheck, lint, format:check, tests y build, y despliega `dist/` con GitHub Pages.
+- Activar Pages: en el repositorio, Settings → Pages → Source: **GitHub Actions**.
+- Seguridad: `index.html` incluye una meta CSP (`script-src 'self'`, `connect-src 'self'`, etc.) porque Pages no permite cabeceras; la app no solicita recursos externos.
