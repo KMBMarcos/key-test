@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-09
 - **Objetivo:** Fase 5 — pruebas, responsive/a11y, fallback sin WebHID, build de producción y publicación por HTTPS (GitHub Pages).
-- **Estado:** ACTIVE (pending publish confirmation)
+- **Estado:** COMPLETE
 
 ## Decisiones del usuario
 - Publicación: GitHub Pages (repo/visibilidad se confirman antes de crear/pushear).
@@ -24,4 +24,4 @@ AEGIS: no BLOCKER/MAJOR; 4 MINOR. Applied aria-controls only when open (COMMANDE
 ## Bloqueantes conocidos
 
 ## Verificación
-SENTINEL: pendiente
+SENTINEL: N-A (AEGIS audit + live check). Live site 200, assets 200, 107 keys, no console errors in headless Chrome; Pages run green.

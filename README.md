@@ -64,7 +64,7 @@ Basadas en `PLAN.md` §7/§8 y `DESIGN.md` §13.
 
 ## Publicación
 
-Estado: **aún no publicada**. El proyecto está preparado para GitHub Pages (sitio de proyecto bajo `/<repo>/`), pero no se ha desplegado.
+Estado: **publicada** en https://kmbmarcos.github.io/key-test/ (GitHub Pages, repo público `KMBMarcos/key-test`; cada push a `main` ejecuta el workflow y despliega).
 
 - Build: `npm run build` genera `dist/` con rutas relativas (`base: './'`), sin sourcemaps; funciona bajo cualquier nombre de repositorio o en la raíz.
 - Vista previa local: `npm run preview` (sirve `dist/` en `http://localhost:4173/`).
