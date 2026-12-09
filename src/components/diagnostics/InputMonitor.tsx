@@ -1,4 +1,3 @@
-import { BROWSER_INPUT_LABEL } from '../../services/keyboard.service'
 import type { KeyboardInputEvent } from '../../types/keyboard.types'
 import {
   formatEventKey,
@@ -19,7 +18,7 @@ export default function InputMonitor({ events }: InputMonitorProps) {
   return (
     <Disclosure title="Monitor de eventos">
       {!last ? (
-        <p>Sin eventos todavía. Presiona una tecla.</p>
+        <p>Sin eventos todavía.</p>
       ) : (
         <>
           <dl className="monitor__detail">
@@ -35,8 +34,6 @@ export default function InputMonitor({ events }: InputMonitorProps) {
             <dd>{String(last.repeat)}</dd>
             <dt>TIMESTAMP</dt>
             <dd>{formatEventTime(last.timestamp)} s</dd>
-            <dt>SOURCE</dt>
-            <dd>{BROWSER_INPUT_LABEL}</dd>
           </dl>
           <div className="monitor__scroll">
             <table>

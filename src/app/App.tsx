@@ -25,17 +25,15 @@ export default function App() {
   return (
     <MainLayout header={<AppHeader capturing={capturing} />}>
       <div className="app__intro">
-        <p className="panel-title">Diagnóstico de teclado</p>
         <h1 className="app__title">Prueba de teclas.</h1>
         <p className="app__tagline">
-          Presiona cada tecla: se ilumina mientras la sostienes y queda marcada
-          como probada al soltarla. Los eventos no salen del navegador.
+          Presiona cada tecla; queda probada al soltarla.
         </p>
       </div>
       <section className="app__setup" aria-label="Entrada y layout">
         <InputSource
           hasLayoutMap={kl.hasLayoutMap}
-          webHid={summarizeHid(hid.support, hid.devices)}
+          webHid={summarizeHid(hid.support)}
         />
         <LayoutSelector
           selection={kl.selection}

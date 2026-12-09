@@ -26,7 +26,7 @@ export default function DeviceStatus({ status }: DeviceStatusProps) {
     text = 'Abierto · sin reportes'
   } else if (status === 'receiving') {
     icon = <Activity {...ICON_PROPS} />
-    text = 'Abierto · recibe reportes (no se usan como teclas)'
+    text = 'Abierto · recibe reportes (no son teclas)'
   } else if (status === 'error') {
     icon = <CircleAlert {...ICON_PROPS} />
     text = 'Autorizado · no se pudo abrir'

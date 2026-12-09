@@ -1,5 +1,4 @@
 import type {
-  HidDeviceEntry,
   HidDeviceInfo,
   HidNotice,
   HidSupport,
@@ -39,13 +38,13 @@ export function formatHidNotice(notice: HidNotice): string {
   const n = notice.deviceName || 'El dispositivo'
   switch (notice.kind) {
     case 'granted':
-      return 'Permiso concedido. Cada interfaz HID aparece por separado; ábrela para comprobar si envía reportes.'
+      return 'Permiso concedido. Abre cada interfaz para ver si envía reportes.'
     case 'already-granted':
       return 'Ese dispositivo ya estaba autorizado.'
     case 'cancelled':
       return 'No se seleccionó ningún dispositivo.'
     case 'blocked':
-      return 'El navegador bloqueó el acceso a WebHID (política de permisos de la página o la solicitud no vino de un clic directo).'
+      return 'El navegador bloqueó WebHID (política de permisos o falta de clic directo).'
     case 'opened':
       return `${n}: abierto. Esperando reportes.`
     case 'closed':
@@ -53,9 +52,9 @@ export function formatHidNotice(notice: HidNotice): string {
     case 'close-failed':
       return `${n}: no se pudo cerrar. Inténtalo de nuevo.`
     case 'open-failed':
-      return `${n}: no se pudo abrir. Puede que otra aplicación o pestaña lo esté usando o que el sistema lo impida.`
+      return `${n}: no se pudo abrir (puede estar en uso o bloqueado por el sistema).`
     case 'busy':
-      return `${n}: el dispositivo está en otra operación; inténtalo de nuevo.`
+      return `${n}: ocupado; inténtalo de nuevo.`
     case 'disconnected':
       return `${n} se desconectó y se quitó de la lista.`
     case 'unknown':
@@ -63,17 +62,6 @@ export function formatHidNotice(notice: HidNotice): string {
   }
 }
 
-export function summarizeHid(
-  support: HidSupport,
-  devices: readonly HidDeviceEntry[],
-): string {
-  if (support === 'unsupported') return 'No disponible en este navegador'
-  if (support === 'insecure') return 'Requiere HTTPS o localhost'
-  if (devices.length === 0) return 'Disponible · sin interfaces autorizadas'
-  const open = devices.filter((d) => d.opened).length
-  const n = devices.length
-  return (
-    `Disponible · ${n} ${n === 1 ? 'interfaz autorizada' : 'interfaces autorizadas'}` +
-    (open > 0 ? ` · ${open} ${open === 1 ? 'abierta' : 'abiertas'}` : '')
-  )
+export function summarizeHid(support: HidSupport): string {
+  return support === 'supported' ? 'Disponible' : 'No disponible'
 }

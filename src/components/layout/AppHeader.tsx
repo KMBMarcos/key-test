@@ -11,9 +11,7 @@ export default function AppHeader({ capturing }: AppHeaderProps) {
         data-state={capturing ? 'active' : 'paused'}
       >
         <span className="app-header__dot" aria-hidden="true" />
-        {capturing
-          ? 'Capturando'
-          : 'En pausa · haz clic en la página para capturar'}
+        {capturing ? 'Capturando' : 'En pausa · haz clic para capturar'}
       </p>
     </header>
   )

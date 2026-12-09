@@ -13,12 +13,9 @@ import '../../styles/controls.css'
 import '../../styles/dashboard.css'
 
 const EXPLANATION = [
-  'WebHID es opcional y no se usa para detectar teclas: la prueba sigue usando Browser Input.',
-  'Al pulsar el botón, el navegador abre su propio selector. La página solo verá el dispositivo que tú elijas; nada se solicita al cargar la página.',
-  'Con el permiso se puede consultar su ID de fabricante y de producto, su nombre, sus colecciones HID y comprobar si envía reportes. Nada sale del navegador.',
-  'Chrome y Edge protegen las colecciones de teclado y ratón: lo normal es que un teclado no envíe reportes de teclas a la página, o que no aparezca en el selector.',
+  'WebHID es opcional y no detecta teclas (la prueba usa Browser Input). Al pulsar, el navegador abre su selector y la página solo ve el dispositivo que elijas. Nada sale del navegador.',
+  'Chrome y Edge protegen teclados y ratones: lo normal es que no envíen reportes ni aparezcan en el selector.',
   'Un mismo dispositivo físico puede aparecer varias veces, una por cada interfaz HID.',
-  'Puedes retirar el permiso en la configuración del sitio del navegador.',
 ]
 
 export default function DevicePanel({
@@ -35,8 +32,8 @@ export default function DevicePanel({
     return (
       <p className="device-panel__note">
         {support === 'insecure'
-          ? 'WebHID solo funciona en un contexto seguro (HTTPS o localhost). La prueba de teclas sigue funcionando con Browser Input.'
-          : 'WebHID no está disponible en este navegador (funciona en Chrome y Edge de escritorio). La prueba de teclas no lo necesita: sigue funcionando con Browser Input.'}
+          ? 'WebHID requiere HTTPS o localhost. La prueba de teclas no se ve afectada.'
+          : 'WebHID no está disponible en este navegador (solo Chrome y Edge de escritorio). La prueba de teclas no se ve afectada.'}
       </p>
     )
   }
@@ -96,8 +93,6 @@ export default function DevicePanel({
                 </button>
               </div>
               <dl className="device-list__meta">
-                <dt>Fabricante</dt>
-                <dd>No informado por WebHID</dd>
                 <dt>Vendor ID</dt>
                 <dd>{formatHexId(d.vendorId)}</dd>
                 <dt>Product ID</dt>
@@ -118,12 +113,6 @@ export default function DevicePanel({
                         .join(', ')}
                 </dd>
               </dl>
-              {d.hasKeyboardCollection && (
-                <p className="device-list__note">
-                  Incluye una colección de teclado: el navegador normalmente la
-                  protege y no entrega sus reportes a la página.
-                </p>
-              )}
               {!d.declaresInputReports && (
                 <p className="device-list__note">
                   No declara reportes de entrada.
@@ -131,21 +120,16 @@ export default function DevicePanel({
               )}
               {d.opened &&
                 (r && r.count > 0 ? (
-                  <div>
-                    <dl className="device-list__meta">
-                      <dt>Reportes</dt>
-                      <dd className="device-list__count">{r.count}</dd>
-                      <dt>Último ID</dt>
-                      <dd>{`0x${r.lastReportId.toString(16).toUpperCase().padStart(2, '0')}`}</dd>
-                      <dt>Bytes</dt>
-                      <dd>{r.lastLength}</dd>
-                      <dt>Datos</dt>
-                      <dd className="device-list__hex">{r.lastBytes}</dd>
-                    </dl>
-                    <p className="device-list__note">
-                      Datos crudos: no se interpretan como teclas.
-                    </p>
-                  </div>
+                  <dl className="device-list__meta">
+                    <dt>Reportes</dt>
+                    <dd className="device-list__count">{r.count}</dd>
+                    <dt>Último ID</dt>
+                    <dd>{`0x${r.lastReportId.toString(16).toUpperCase().padStart(2, '0')}`}</dd>
+                    <dt>Bytes</dt>
+                    <dd>{r.lastLength}</dd>
+                    <dt>Datos</dt>
+                    <dd className="device-list__hex">{r.lastBytes}</dd>
+                  </dl>
                 ) : (
                   <p className="device-list__note">Sin reportes recibidos.</p>
                 ))}
@@ -153,10 +137,6 @@ export default function DevicePanel({
           )
         })}
       </ul>
-      <p className="device-list__note">
-        Selección de dispositivo de entrada: no disponible. La fuente de teclas
-        sigue siendo Browser Input.
-      </p>
     </div>
   )
 }

@@ -9,9 +9,6 @@ interface LayoutSelectorProps {
   suggestIso: boolean
 }
 
-const KEEP_SESSION =
-  'Cambiar de layout conserva la sesión y recalcula las estadísticas.'
-
 export default function LayoutSelector({
   selection,
   onChange,
@@ -21,10 +18,10 @@ export default function LayoutSelector({
   const noteId = useId()
   // Always rendered with a reserved height so changing text never shifts the keyboard.
   const note = suggestIso
-    ? 'Se recibió IntlBackslash (entre Shift izquierdo y Z), habitual en teclados ISO. Si tu teclado la tiene, selecciona ISO 105.'
+    ? 'Se detectó IntlBackslash, propia de teclados ISO. Si es tu caso, elige ISO 105.'
     : selection === 'auto'
-      ? `Auto muestra ANSI 104 de forma provisional: el navegador no informa la geometría física. ${KEEP_SESSION}`
-      : KEEP_SESSION
+      ? 'Auto muestra ANSI 104 de forma provisional (el navegador no informa la geometría).'
+      : ''
   return (
     <div className="layout-selector">
       {/* Buttons, not select/radio: those change value on arrow/letter keys while typing on the keyboard under test. */}

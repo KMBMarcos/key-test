@@ -4,7 +4,7 @@ import '../../styles/dashboard.css'
 const ITEMS = [
   ['idle', 'Sin probar'],
   ['pressed', 'Presionada'],
-  ['tested', 'Probada (se detectó la liberación)'],
+  ['tested', 'Probada'],
 ] as const
 
 export default function KeyboardLegend() {

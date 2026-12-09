@@ -21,10 +21,7 @@ export default class ErrorBoundary extends Component<
     return (
       <main className="app-error" role="alert">
         <p className="app-header__brand">KEY//TEST</p>
-        <p>
-          Se produjo un error inesperado y la prueba se detuvo. Recarga la
-          página para empezar de nuevo.
-        </p>
+        <p>Error inesperado. Recarga la página.</p>
         <button
           type="button"
           className="control-button"

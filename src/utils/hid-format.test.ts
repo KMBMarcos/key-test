@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { HidDeviceEntry, HidNoticeKind } from '../types/device.types'
+import type { HidNoticeKind } from '../types/device.types'
 import {
   describeUsage,
   deviceDisplayName,
@@ -10,19 +10,6 @@ import {
 } from './hid-format'
 
 const view = (bytes: number[]) => new DataView(new Uint8Array(bytes).buffer)
-const entry = (opened: boolean): HidDeviceEntry => ({
-  id: 'x',
-  vendorId: 1,
-  productId: 2,
-  productName: 'P',
-  collections: [],
-  hasKeyboardCollection: false,
-  declaresInputReports: false,
-  opened,
-  pending: null,
-  error: null,
-  reports: null,
-})
 
 describe('hid-format', () => {
   it('formatHexId', () => {
@@ -99,21 +86,8 @@ describe('hid-format', () => {
   })
 
   it('summarizeHid branches', () => {
-    expect(summarizeHid('unsupported', [])).toBe(
-      'No disponible en este navegador',
-    )
-    expect(summarizeHid('insecure', [])).toBe('Requiere HTTPS o localhost')
-    expect(summarizeHid('supported', [])).toBe(
-      'Disponible · sin interfaces autorizadas',
-    )
-    expect(summarizeHid('supported', [entry(false)])).toBe(
-      'Disponible · 1 interfaz autorizada',
-    )
-    expect(summarizeHid('supported', [entry(true), entry(false)])).toBe(
-      'Disponible · 2 interfaces autorizadas · 1 abierta',
-    )
-    expect(summarizeHid('supported', [entry(true), entry(true)])).toBe(
-      'Disponible · 2 interfaces autorizadas · 2 abiertas',
-    )
+    expect(summarizeHid('unsupported')).toBe('No disponible')
+    expect(summarizeHid('insecure')).toBe('No disponible')
+    expect(summarizeHid('supported')).toBe('Disponible')
   })
 })
