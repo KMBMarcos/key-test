@@ -10,7 +10,9 @@ export default function HelpPanel() {
         </li>
         <li>
           Fuente: Browser Input. El navegador no permite saber qué teclado
-          físico generó cada pulsación.
+          físico generó cada pulsación. WebHID (opcional, Chrome/Edge) solo
+          muestra información de los dispositivos que autorices y no se usa para
+          detectar teclas.
         </li>
         <li>
           Si una tecla no responde, no significa necesariamente que esté dañada:

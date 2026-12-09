@@ -2,9 +2,19 @@
 
 Aplicación web para probar teclados físicos desde el navegador: muestra una representación visual del teclado y refleja en tiempo real las teclas que se presionan y liberan. Interfaz "Monochrome Brutalism + Electric Purple". Sin backend; los eventos de teclado no salen del navegador.
 
-Documentos fuente: `PLAN.md` (producto y arquitectura) y `DESIGN.md` (sistema de diseño). Estado actual: Fase 3 (dashboard e interacción): cabecera con estado de captura, estadísticas de sesión, matriz visual ANSI 104 / ISO 105 con selector de layout manual (Auto muestra ANSI provisional; no detecta la geometría), leyenda, monitor de eventos, reinicio y ayuda, sobre el motor de captura de la Fase 1.
+Documentos fuente: `PLAN.md` (producto y arquitectura) y `DESIGN.md` (sistema de diseño). Estado actual: Fase 4 (WebHID, opcional) sobre la Fase 3 (dashboard e interacción): cabecera con estado de captura, estadísticas de sesión, matriz visual ANSI 104 / ISO 105 con selector de layout manual (Auto muestra ANSI provisional; no detecta la geometría), leyenda, monitor de eventos, reinicio y ayuda, sobre el motor de captura de la Fase 1.
 
 Stack: React + TypeScript + Vite, CSS personalizado, Lucide React (iconos).
+
+## WebHID (opcional)
+
+Un panel plegable permite inspeccionar dispositivos HID. Solo está disponible en Chrome y Edge de escritorio, en HTTPS o localhost; en otros navegadores la prueba de teclas funciona igual con Browser Input.
+
+- El permiso se pide únicamente al pulsar el botón (selector propio del navegador); nada se solicita al cargar la página. Los dispositivos ya autorizados se listan al cargar.
+- Cada interfaz HID aparece por separado, con vendor ID, product ID, nombre, colecciones y, si la abres, un contador de reportes crudos (vista hexadecimal, sin interpretar).
+- Hallazgo: Chrome y Edge protegen las colecciones de teclado y ratón, así que un teclado estándar normalmente no entrega reportes de teclas a la página. WebHID es un inspector, no una fuente de teclas: la fuente sigue siendo Browser Input y no hay selección de dispositivo de entrada.
+- Los dispositivos abiertos se cierran al salir de la página. El reinicio de la prueba no afecta a WebHID.
+- Lógica en `src/services/hid.service.ts`, `src/hooks/useHID.ts` y `src/utils/hid-*.ts`.
 
 ## Comandos
 

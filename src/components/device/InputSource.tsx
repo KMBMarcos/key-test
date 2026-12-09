@@ -3,9 +3,13 @@ import '../../styles/dashboard.css'
 
 interface InputSourceProps {
   hasLayoutMap: boolean
+  webHid: string
 }
 
-export default function InputSource({ hasLayoutMap }: InputSourceProps) {
+export default function InputSource({
+  hasLayoutMap,
+  webHid,
+}: InputSourceProps) {
   return (
     <dl className="input-source">
       <div>
@@ -15,6 +19,10 @@ export default function InputSource({ hasLayoutMap }: InputSourceProps) {
       <div>
         <dt>Leyendas</dt>
         <dd>{hasLayoutMap ? 'Mapa del navegador' : 'Estándar (US)'}</dd>
+      </div>
+      <div>
+        <dt>WebHID</dt>
+        <dd>{webHid}</dd>
       </div>
     </dl>
   )

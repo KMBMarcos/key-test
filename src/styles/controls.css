@@ -57,3 +57,36 @@
     transition: none;
   }
 }
+
+.control-button--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 600;
+}
+
+.control-button--primary svg {
+  color: currentColor;
+}
+
+.control-button--primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.control-button:disabled {
+  cursor: not-allowed;
+  color: var(--color-secondary);
+}
+
+.control-button--primary:disabled {
+  background: var(--color-surface);
+  border-color: var(--color-secondary);
+}
+
+@media (max-width: 639px) {
+  .device-panel__request {
+    width: 100%;
+    justify-content: center;
+  }
+}
